@@ -1,0 +1,13 @@
+services:
+  scripts-uv:
+    build:
+      context: ..
+      dockerfile: iac/Dockerfile
+    container_name: scripts-uv
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../.env
